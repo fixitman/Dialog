@@ -1,6 +1,8 @@
 package com.example.dialog
 
+import android.content.Context
 import android.os.Bundle
+import android.preference.PreferenceManager.getDefaultSharedPreferences
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -15,6 +17,8 @@ import com.example.dialog.ui.theme.DialogTheme
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        val prefs = getPreferences(Context.MODE_PRIVATE)
+
         enableEdgeToEdge()
         setContent {
             DialogTheme {
